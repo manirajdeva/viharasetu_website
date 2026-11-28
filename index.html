@@ -14,7 +14,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Viharasetu — Sacred Journeys, Timeless Paths</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -967,6 +967,44 @@
     letter-spacing: 0.05em;
   }
 
+
+  /* ── Enquiry as a boarding pass: form on the left, ticket stub on the right ── */
+  .newsletter-section { grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); }
+  .pass { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); filter: drop-shadow(0 26px 36px rgba(0,0,0,.32)); min-width: 0; }
+  .pass .newsletter-form { background: var(--cream); border-radius: 22px 0 0 22px; padding: clamp(1.2rem, 2.4vw, 2rem); gap: .7rem; align-content: start; }
+  .pass .nl-input { background: #fff; border: 1px solid rgba(26,22,15,.18); border-radius: 10px; color: var(--ink); padding: .7rem 1rem; }
+  .pass .nl-input::placeholder { color: var(--ink-faint); }
+  .pass .nl-input:focus { border-color: var(--jade); box-shadow: 0 0 0 2px rgba(184,145,63,.45); }
+  .pass select.nl-input:invalid { color: var(--ink-faint); }
+  .pass textarea.nl-input { min-height: 4.2rem; }
+  .pass .nl-consent { color: var(--ink-muted); margin-bottom: .4rem; }
+  .pass .nl-consent a { color: var(--saffron-dark); }
+  .pass .nl-btn { width: 100%; align-self: stretch; border-radius: 999px; padding: 1rem 1.8rem; background: var(--saffron); color: #fff; }
+  .pass .nl-btn:hover { background: var(--saffron-dark); }
+  .pass .nl-note { color: var(--ink-faint); text-align: center; }
+  .stub { position: relative; display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem 1.5rem 1.6rem; min-width: 0;
+    background: linear-gradient(165deg, #F7EDD5, #DDB96E); color: #2A1E08; border-left: 2px dashed rgba(26,22,15,.4); border-radius: 0 22px 22px 0;
+    font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .04em; }
+  .stub::before, .stub::after { content: ""; position: absolute; left: -15px; width: 28px; height: 28px; border-radius: 50%; background: var(--jade); }
+  .stub::before { top: -14px; } .stub::after { bottom: -14px; }
+  .pass-logo { width: min(210px, 80%); height: auto; mix-blend-mode: multiply; margin: -4px 0 -2px -6px; }
+  .stub h3 { font: 500 .72rem 'IBM Plex Mono', monospace; letter-spacing: .28em; color: #6B4F1B; padding-bottom: .6rem; border-bottom: 1px dashed rgba(26,22,15,.35); }
+  .stub .route { display: grid; gap: 2px; }
+  .stub small, .stub dt { font: 400 .68rem 'IBM Plex Mono', monospace; letter-spacing: .18em; color: #6B4F1B; }
+  .stub .route b { font: 600 clamp(1.3rem, 2vw, 1.9rem)/1.1 'IBM Plex Mono', monospace; overflow-wrap: anywhere; margin-bottom: .5rem; }
+  .stub .route b.pname { font-size: clamp(1rem, 1.3vw, 1.2rem); }
+  .stub .route svg { width: 100%; height: 30px; margin: 2px 0 6px; }
+  .stub .facts { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 1rem; }
+  .stub .facts dd { font: 600 .8rem 'IBM Plex Mono', monospace; overflow-wrap: anywhere; }
+  .stub .code { margin-top: auto; display: flex; align-items: stretch; height: 38px; gap: 2px; overflow: hidden; }
+  .stub .code i { background: #1A160F; flex: none; }
+  @media (max-width: 1180px) {
+    .pass { grid-template-columns: minmax(0, 1fr); }
+    .pass .newsletter-form { border-radius: 22px 22px 0 0; }
+    .stub { border-left: 0; border-top: 2px dashed rgba(26,22,15,.4); border-radius: 0 0 22px 22px; padding: 1.2rem 1.3rem; }
+    .stub::before, .stub::after, .stub .code { display: none; }
+  }
+
   /* ── FOOTER ── */
   footer {
     background: #120F09;
@@ -1835,6 +1873,7 @@
   </div>
 
 
+  <div class="pass">
   <form id="contactForm" class="newsletter-form">
 
   <div class="form-row">
@@ -1910,6 +1949,24 @@
   </p>
 
 </form>
+  <aside class="stub" aria-label="Summary of your trip">
+    <img class="pass-logo" src="images/new_llogo.webp" alt="Viharasetu" width="900" height="260">
+    <h3>Boarding pass</h3>
+    <div class="route">
+      <small>Passenger</small><b class="pname" id="pName">Your name</b>
+      <small>From</small><b>India</b>
+      <svg viewBox="0 0 240 46" preserveAspectRatio="none" aria-hidden="true"><path d="M4 40C60-6 180-6 236 40" fill="none" stroke="#1A160F" stroke-width="2" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/></svg>
+      <small>To</small><b id="pDest">Anywhere</b>
+    </div>
+    <dl class="facts">
+      <div><dt>When</dt><dd id="pTravel">To be decided</dd></div>
+      <div><dt>Travellers</dt><dd id="pPeople">To be decided</dd></div>
+      <div><dt>Hotel</dt><dd id="pHotel">No preference</dd></div>
+      <div><dt>Contact</dt><dd id="pPhone">To be added</dd></div>
+    </dl>
+    <div class="code" id="pCode" aria-hidden="true"></div>
+  </aside>
+  </div>
 </section>
 
 <!-- FOOTER -->
@@ -2472,6 +2529,24 @@ function sendEnquiry(formData) {
         return data;
     });
 }
+
+// Live boarding-pass summary beside the enquiry form
+(function(){
+  const f = document.getElementById("contactForm"); if (!f) return;
+  const $ = id => document.getElementById(id), v = id => $(id).value.trim();
+  function update(){
+    $("pName").textContent = v("name") || "Your name";
+    $("pDest").textContent = v("destination") || "Anywhere";
+    $("pTravel").textContent = v("travel") || "To be decided";
+    $("pPeople").textContent = v("noOfPeople") || "To be decided";
+    $("pHotel").textContent = v("hotelPreference") || "No preference";
+    $("pPhone").textContent = v("phone") ? v("phoneCc") + " " + v("phone") : "To be added";
+    const seed = v("destination") + v("travel") + "Viharasetu";
+    $("pCode").innerHTML = Array.from({length:52}, (_, i) => `<i style="width:${1 + (seed.charCodeAt(i % seed.length) + i*7) % 4}px"></i>`).join("");
+  }
+  f.addEventListener("input", update); f.addEventListener("change", update); f.addEventListener("reset", () => setTimeout(update));
+  update();
+})();
 </script>
 
 <!-- Signature Journeys popups: "Get Peace" opens a travel story about the place,
