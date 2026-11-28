@@ -480,6 +480,18 @@ header.page-header,header.page-header.solid,header.page-header.open{position:sti
 .d-hero .go{justify-content:flex-start}
 .d-hero .btn{font-family:'Jost',var(--sans);font-weight:600}
 @media (max-width:720px){.d-hero .wrap{margin-inline:auto;padding-top:40px}}
+
+/* phones: captions clear the price dock and the WhatsApp button */
+@media (max-width:720px){
+  .d-caps{left:16px;right:84px;width:auto;bottom:104px}
+  .d-capitem{padding:14px 16px}
+  .d-capitem h2{font-size:24px}
+  .d-capitem p{font-size:13.5px;line-height:1.5}
+  .d-cue{bottom:122px}
+  .d-bar{bottom:76px}
+  .d-hero .wrap{padding-bottom:150px}
+  .d-hero h1{font-size:clamp(56px,17vw,84px)}
+}
 </style>
 </head>
 <body>
@@ -829,7 +841,12 @@ new IntersectionObserver(es => $("#dock").classList.toggle("away", es[0].isInter
   let W = 0, H = 0, want = 0, shown = 0, raf = 0;
   const load = i => { const im = new Image(); im.decoding = "async"; im.onload = () => { ok[i] = true; kick(); }; im.src = DIR + "f" + String(i + 1).padStart(3, "0") + ".webp"; frames[i] = im; };
   /* first frame, then every 6th for a quick rough pass, then the rest */
-  load(0); for (let i = 6; i < N; i += 6) load(i); for (let i = 1; i < N; i++) if (!frames[i]) load(i);
+  /* first frame at once, then a rough pass, then the rest a few at a time so the first picture shows quickly on slow phones */
+  load(0);
+  const queue = []; for (let i = 6; i < N; i += 6) queue.push(i); for (let i = 1; i < N; i++) if (i % 6) queue.push(i);
+  let active = 0;
+  const pump = () => { while (active < 4 && queue.length) { const i = queue.shift(); active++; const im = frames[i] = new Image(); im.decoding = "async"; im.onload = im.onerror = () => { if (im.naturalWidth) { ok[i] = true; kick(); } active--; pump(); }; im.src = DIR + "f" + String(i + 1).padStart(3, "0") + ".webp"; } };
+  frames[0].addEventListener("load", pump); if (frames[0].complete) pump();
   const nearest = i => { for (let d = 0; d < N; d++) { if (ok[i - d] && i - d >= 0) return i - d; if (i + d < N && ok[i + d]) return i + d; } return -1; };
   const cover = (im, a) => { const k = Math.max(W/im.naturalWidth, H/im.naturalHeight), w = im.naturalWidth*k, h = im.naturalHeight*k; g.globalAlpha = a; g.drawImage(im, (W - w)*.62, (H - h)/2, w, h); };
   function draw(){
