@@ -260,7 +260,7 @@ Sidebar sections: **Dashboard** (a dropdown switches between the Bookings and Pa
   every save. A second row for the same Enquiry ID is rejected. Created and Updated dates are set by
   the server.
 - **Expenses:** date, category (Website, Travel, Cards & Posters, Others), description, amount, paid
-  by (Devamani Raju, Satya, Sirisha) and notes, with a Total expenses box that follows the search.
+  by (Devamani Raju, Satya, Sirisha, Viharasetu_account) and notes, with a Total expenses box that follows the search.
 - **Account Statement:** a ledger computed from other sheets; no balance is typed in. Credits are
   profit from Supplier Payments (counted once the Payments for that Enquiry ID add up to its Total
   Amount) and partner investments. Debits are expenses and partner withdrawals. The cards show My
