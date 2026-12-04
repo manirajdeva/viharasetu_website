@@ -1,0 +1,54 @@
+/* Neumorphism for every button on the site: the button is pushed out of the
+   surface by a shadow on one side and a highlight on the other.
+   js/neu.js adds .neu-dark on dark surfaces and passes the surface colour in --neu-bg. */
+
+:is(.btn, .btn-primary, .btn-ghost, .nav-cta, a.cta, a.pill, .chip, .tour-btn, .nl-btn, .filter-reset, .clock-btn, .footer-popup-cta, .vs-submit, .vs-retry, .vhpl-btn, .ec-send, .ec-chip, .ec-edit, .ec-open-link, button[type="submit"]),
+:is(.icon-btn, .tool-btn, .itin-x, .sm-close, .km-x, .ap-x, .ec-close, .footer-popup-close, .social-link, .ec-join, button.x, button.pv, button.nx) {
+  --neu-shade: rgba(13, 40, 24, .22);
+  --neu-light: rgba(255, 255, 255, .95);
+  box-shadow: 6px 6px 14px var(--neu-shade), -5px -5px 12px var(--neu-light),
+              inset 1px 1px 1px rgba(255, 255, 255, .35) !important;
+  transition: box-shadow .2s ease, translate .2s ease, filter .2s ease,
+              background-color .25s ease, color .25s ease !important;
+}
+
+.neu-dark.neu-dark {
+  --neu-shade: rgba(0, 0, 0, .65);
+  --neu-light: rgba(255, 255, 255, .09);
+  box-shadow: 6px 6px 14px var(--neu-shade), -5px -5px 12px var(--neu-light),
+              inset 1px 1px 1px rgba(255, 255, 255, .08) !important;
+}
+
+:is(.btn, .btn-primary, .btn-ghost, .nav-cta, a.cta, a.pill, .chip, .tour-btn, .nl-btn, .filter-reset, .clock-btn, .footer-popup-cta, .vs-submit, .vs-retry, .vhpl-btn, .ec-send, .ec-chip, .ec-edit, .ec-open-link, button[type="submit"]) {
+  border-radius: 999px !important;
+  border-color: transparent !important;
+}
+
+/* see-through buttons take the colour of the surface they sit on */
+:is(.btn-ghost, .btn-line, .tour-btn, .ec-chip, .ec-edit, .ec-open-link) {
+  background-color: var(--neu-bg, transparent);
+}
+
+:is(.btn, .btn-primary, .btn-ghost, .nav-cta, a.cta, a.pill, .chip, .tour-btn, .nl-btn, .filter-reset, .clock-btn, .footer-popup-cta, .vs-submit, .vs-retry, .vhpl-btn, .ec-send, .ec-chip, .ec-edit, .ec-open-link, button[type="submit"]):hover,
+:is(.icon-btn, .tool-btn, .itin-x, .sm-close, .km-x, .ap-x, .ec-close, .footer-popup-close, .social-link, .ec-join, button.x, button.pv, button.nx):hover {
+  translate: 0 -1px;
+  filter: brightness(1.04);
+}
+
+/* pressed: the button sinks into the surface */
+:is(.btn, .btn-primary, .btn-ghost, .nav-cta, a.cta, a.pill, .chip, .tour-btn, .nl-btn, .filter-reset, .clock-btn, .footer-popup-cta, .vs-submit, .vs-retry, .vhpl-btn, .ec-send, .ec-chip, .ec-edit, .ec-open-link, button[type="submit"]):active,
+:is(.icon-btn, .tool-btn, .itin-x, .sm-close, .km-x, .ap-x, .ec-close, .footer-popup-close, .social-link, .ec-join, button.x, button.pv, button.nx):active {
+  translate: 0 0;
+  box-shadow: inset 4px 4px 9px var(--neu-shade), inset -4px -4px 9px var(--neu-light) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .btn-primary, .btn-ghost, .nav-cta, a.cta, a.pill, .chip, .tour-btn, .nl-btn, .filter-reset, .clock-btn, .footer-popup-cta, .vs-submit, .vs-retry, .vhpl-btn, .ec-send, .ec-chip, .ec-edit, .ec-open-link, button[type="submit"]), :is(.icon-btn, .tool-btn, .itin-x, .sm-close, .km-x, .ap-x, .ec-close, .footer-popup-close, .social-link, .ec-join, button.x, button.pv, button.nx) { transition: none !important; }
+}
+
+/* floating buttons drift over light and dark sections alike: shade only, no highlight */
+:is(.ec-join, #ec-launcher).ec-join,
+#ec-launcher#ec-launcher {
+  box-shadow: 0 8px 18px -4px rgba(0, 0, 0, .45), inset 2px 2px 4px rgba(255, 255, 255, .25),
+              inset -3px -3px 6px rgba(0, 0, 0, .22) !important;
+}

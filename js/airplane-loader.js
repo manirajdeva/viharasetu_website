@@ -41,7 +41,7 @@
   var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
   var CSS = [
-    '.vhpl{--vhpl-ink:#102d50;--vhpl-blue:#2776b9;--vhpl-cyan:#75c8e8;--vhpl-muted:#6586a5;',
+    '.vhpl{--vhpl-ink:#0D2818;--vhpl-blue:#18A349;--vhpl-cyan:#1DB954;--vhpl-muted:#1DB954;',
     'position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;',
     'background:rgba(244,248,252,.80);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);',
     'opacity:0;transition:opacity .35s ease;color:var(--vhpl-ink);',
@@ -66,20 +66,20 @@
     '.vhpl-run .vhpl-assembled{animation:vhpl-assembled 5.2s ease-in-out infinite}',
     '.vhpl-run .vhpl-trail{animation:vhpl-trail 5.2s ease-in-out infinite}',
     '.vhpl-copy{margin-top:-4px}',
-    '.vhpl-eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#4783b3;font-weight:750}',
+    '.vhpl-eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#1DB954;font-weight:750}',
     '.vhpl-title{margin:8px 0 6px;font-size:clamp(19px,3.6vw,27px);letter-spacing:-.035em;font-weight:650;line-height:1.2}',
-    '.vhpl-status{color:#52728f;font-size:14px;min-height:22px;line-height:1.5}',
-    '.vhpl-note{color:#52728f;font-size:13px;margin-top:4px;line-height:1.5}',
-    '.vhpl-bar{width:min(220px,60%);height:3px;border-radius:9px;margin:16px auto 0;background:#d5e6f3;overflow:hidden}',
+    '.vhpl-status{color:#18A349;font-size:14px;min-height:22px;line-height:1.5}',
+    '.vhpl-note{color:#18A349;font-size:13px;margin-top:4px;line-height:1.5}',
+    '.vhpl-bar{width:min(220px,60%);height:3px;border-radius:9px;margin:16px auto 0;background:#D1FADF;overflow:hidden}',
     '.vhpl-bar span{display:block;height:100%;width:35%;border-radius:9px;background:var(--vhpl-blue)}',
     '.vhpl-run .vhpl-bar span{animation:vhpl-progress 5.2s ease-in-out infinite}',
     '.vhpl-actions{margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}',
     '.vhpl-actions[hidden]{display:none}',
-    '.vhpl-btn{border:1px solid #b9d2e7;border-radius:999px;padding:10px 18px;background:#fff;color:var(--vhpl-ink);cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2}',
-    '.vhpl-btn:hover{background:#edf6fd}',
+    '.vhpl-btn{border:1px solid #8FA397;border-radius:999px;padding:10px 18px;background:#fff;color:var(--vhpl-ink);cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2}',
+    '.vhpl-btn:hover{background:#F5FDF8}',
     '.vhpl-btn:focus-visible{outline:2px solid var(--vhpl-blue);outline-offset:2px}',
     '.vhpl-btn-primary{background:var(--vhpl-blue);border-color:var(--vhpl-blue);color:#fff}',
-    '.vhpl-btn-primary:hover{background:#1f679f}',
+    '.vhpl-btn-primary:hover{background:#18A349}',
     /* error / reduced motion: the finished aircraft, standing still */
     '.vhpl-still .vhpl-part,.vhpl-still .vhpl-trail{animation:none!important;opacity:0}',
     '.vhpl-still .vhpl-assembled{animation:none!important;opacity:1}',
@@ -102,10 +102,10 @@
   var SVG =
     '<svg class="vhpl-svg" viewBox="0 0 680 360" aria-hidden="true" focusable="false">' +
       '<defs>' +
-        '<pattern id="vhpl-grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#b7d6eb" stroke-width=".65"/></pattern>' +
-        '<linearGradient id="vhpl-wash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset="1" stop-color="#eaf5fc"/></linearGradient>' +
+        '<pattern id="vhpl-grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#8FA397" stroke-width=".65"/></pattern>' +
+        '<linearGradient id="vhpl-wash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5FDF8"/><stop offset="1" stop-color="#F5FDF8"/></linearGradient>' +
       '</defs>' +
-      '<rect x="18" y="12" width="644" height="316" rx="16" fill="url(#vhpl-wash)" stroke="#c9dfef"/>' +
+      '<rect x="18" y="12" width="644" height="316" rx="16" fill="url(#vhpl-wash)" stroke="#D1FADF"/>' +
       '<rect class="vhpl-grid" x="18" y="12" width="644" height="316" rx="16" fill="url(#vhpl-grid-pattern)"/>' +
       '<path class="vhpl-dim" d="M92 190H590 M340 42V290 M135 245V270H555V245"/>' +
       '<path class="vhpl-fine" d="M55 48h24m-12-12v24M615 48h-24m12-12v24M55 292h24m-12-12v24M615 292h-24m12-12v24"/>' +

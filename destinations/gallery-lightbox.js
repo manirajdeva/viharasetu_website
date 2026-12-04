@@ -11,7 +11,7 @@
     style.textContent = `
       .gallery-lightbox-backdrop {
         position: fixed; inset: 0; z-index: 600;
-        background: rgba(20,17,12,0.92);
+        background: rgba(13,40,24,.92);
         display: none; align-items: center; justify-content: center;
         padding: 40px 20px;
       }

@@ -28,7 +28,7 @@
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var SAFFRON = '#C8611A', GOLD = '#B8913F', JADE = '#2A5C45', CREAM = '#FAF6F0';
+  var SAFFRON = '#18A349', GOLD = '#1DB954', JADE = '#0D2818', CREAM = '#F5FDF8';
 
   /* ---- cursor images: found relative to this script, so every page depth works ---- */
   var here = document.currentScript && document.currentScript.src;
@@ -61,14 +61,14 @@
       '.vsc-pill { position: absolute; left: 18px; top: 8px; padding: 7px 13px 6px; border-radius: 999px;',
       '  background: ' + JADE + '; color: ' + CREAM + '; white-space: nowrap;',
       '  font: 500 9.5px/1 "Jost", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase;',
-      '  box-shadow: 0 6px 20px rgba(26,22,15,.28), 0 0 0 1px rgba(184,145,63,.55);',
+      '  box-shadow: 0 6px 20px rgba(26,22,15,.28), 0 0 0 1px rgba(29,185,84,.55);',
       '  opacity: 0; transform: translate(-6px, -4px) scale(.9); transform-origin: left top;',
       '  transition: opacity .25s, transform .3s cubic-bezier(.2,.8,.2,1); }',
       '.vsc-layer.is-label .vsc-pill { opacity: 1; transform: none; }',
 
       /* passport stamp */
       '.vsc-stamp { position: fixed; z-index: 2147482995; pointer-events: none; width: 44px; height: 44px; margin: -22px 0 0 -22px;',
-      '  border-radius: 50%; border: 2px solid ' + SAFFRON + '; box-shadow: inset 0 0 0 3px rgba(200,97,26,0), inset 0 0 0 4px ' + SAFFRON + ';',
+      '  border-radius: 50%; border: 2px solid ' + SAFFRON + '; box-shadow: inset 0 0 0 3px rgba(24,163,73,0), inset 0 0 0 4px ' + SAFFRON + ';',
       '  opacity: .8; transform: scale(1.6) rotate(-14deg); animation: vsc-stamp .7s cubic-bezier(.2,.8,.2,1) forwards; }',
       '@keyframes vsc-stamp { 25% { transform: scale(.95) rotate(-14deg); opacity: .85; } 100% { transform: scale(1.18) rotate(-14deg); opacity: 0; } }'
     );

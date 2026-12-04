@@ -7,82 +7,83 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --green:#2d5a45; --green-dark:#244a39; --field:#3f6b55; --line:#5d8671;
-    --gold:#b8923e; --text:#f2f5f1; --muted:#9db8a9;
+    --green:#0D2818; --green-dark:#0D2818; --field:#0D2818; --line:#3F4F45;
+    --gold:#1DB954; --text:#F5FDF8; --muted:#8FA397;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:'Jost',sans-serif;background:#f4f1ea;min-height:100vh}
+  body{margin:0;font-family:'Jost',sans-serif;background:#F5FDF8;min-height:100vh}
 
   /* ---------- Floating launcher ---------- */
   #ec-launcher{
     position:fixed;right:24px;bottom:24px;width:62px;height:62px;border-radius:50%;
-    background:var(--gold);border:none;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);
+    background:#1DB954;border:none;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);
     display:flex;align-items:center;justify-content:center;z-index:9998;transition:transform .2s
   }
   #ec-launcher:hover{transform:scale(1.07)}
-  #ec-launcher svg{width:28px;height:28px;fill:#1d1d1d}
+  #ec-launcher svg{width:28px;height:28px;fill:#121212}
 
   /* ---------- Chat window ---------- */
   #ec-chat{
     position:fixed;right:24px;bottom:100px;width:380px;max-width:calc(100vw - 32px);
-    height:560px;max-height:calc(100vh - 120px);background:var(--green);color:var(--text);
+    height:560px;max-height:calc(100vh - 120px);background:#0D2818;color:#F5FDF8;
     border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:none;flex-direction:column;
     overflow:hidden;z-index:9999
   }
   #ec-chat.open{display:flex;animation:ecpop .25s ease}
   @keyframes ecpop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-  .ec-head{background:var(--green-dark);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+  .ec-head{background:#0D2818;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #3F4F45}
   .ec-head h3{margin:0;font-size:16px;font-weight:500;letter-spacing:.5px}
-  .ec-head small{color:var(--muted);font-size:12px;display:block;margin-top:2px}
-  .ec-close{background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;line-height:1}
-  .ec-progress{height:3px;background:var(--green-dark)}
-  .ec-progress div{height:100%;width:0;background:var(--gold);transition:width .3s}
+  .ec-head small{color:#BCD3C4;font-size:12px;display:block;margin-top:2px}
+  .ec-close{background:none;border:none;color:#F5FDF8;font-size:22px;cursor:pointer;line-height:1}
+  .ec-progress{height:3px;background:#0D2818}
+  .ec-progress div{height:100%;width:0;background:#1DB954;transition:width .3s}
 
   .ec-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
   .ec-msg{max-width:84%;padding:10px 14px;border-radius:12px;font-size:14.5px;line-height:1.45;animation:ecpop .2s ease;word-wrap:break-word}
-  .ec-bot{background:var(--field);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:3px}
-  .ec-user{background:var(--gold);color:#1d1d1d;align-self:flex-end;border-bottom-right-radius:3px;font-weight:500}
+  .ec-bot{background:#0D2818;border:1px solid #3F4F45;align-self:flex-start;border-bottom-left-radius:3px}
+  .ec-user{background:#1DB954;color:#121212;align-self:flex-end;border-bottom-right-radius:3px;font-weight:500}
   .ec-typing{display:flex;gap:4px;padding:12px 14px}
-  .ec-typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:ecblink 1s infinite}
+  .ec-typing span{width:7px;height:7px;border-radius:50%;background:#8FA397;animation:ecblink 1s infinite}
   .ec-typing span:nth-child(2){animation-delay:.15s}.ec-typing span:nth-child(3){animation-delay:.3s}
   @keyframes ecblink{0%,80%,100%{opacity:.3}40%{opacity:1}}
 
-  .ec-summary{align-self:flex-start;width:92%;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px}
-  .ec-summary div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .ec-summary{align-self:flex-start;width:92%;background:#0D2818;border:1px solid #3F4F45;border-radius:12px;padding:12px 14px;font-size:13.5px}
+  .ec-summary div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #3F4F45}
   .ec-summary div{align-items:center}
   .ec-summary div:last-child{border:none}
-  .ec-summary b{color:var(--muted);font-weight:400;flex-shrink:0;min-width:84px}
+  .ec-summary b{color:#BCD3C4;font-weight:400;flex-shrink:0;min-width:84px}
   .ec-summary span{flex:1;text-align:right;word-break:break-word}
-  .ec-edit{flex-shrink:0;background:none;border:1px solid var(--gold);color:var(--gold);font:inherit;font-size:11.5px;padding:2px 8px;border-radius:12px;cursor:pointer}
-  .ec-edit:hover{background:var(--gold);color:#1d1d1d}
+  .ec-edit{flex-shrink:0;background:none;border:1px solid #1DB954;color:#121212;font:inherit;font-size:11.5px;padding:2px 8px;border-radius:12px;cursor:pointer}
+  .ec-edit:hover{background:#1DB954;color:#121212}
 
   /* ---------- Input area ---------- */
-  .ec-foot{padding:12px;border-top:1px solid var(--line);background:var(--green-dark)}
+  .ec-foot{padding:12px;border-top:1px solid #3F4F45;background:#0D2818}
   .ec-row{display:flex;gap:8px}
   .ec-foot input,.ec-foot select,.ec-foot textarea{
-    flex:1;min-width:0;background:var(--field);border:1px solid var(--line);color:#fff;
+    flex:1;min-width:0;background:#0D2818;border:1px solid #3F4F45;color:#fff;
     padding:11px 12px;font:inherit;font-size:14.5px;border-radius:4px;outline:none
   }
-  .ec-foot input::placeholder,.ec-foot textarea::placeholder{color:var(--muted)}
-  .ec-foot input:focus,.ec-foot select:focus,.ec-foot textarea:focus{border-color:var(--gold)}
+  .ec-foot input::placeholder,.ec-foot textarea::placeholder{color:#BCD3C4}
+  .ec-foot input:focus,.ec-foot select:focus,.ec-foot textarea:focus{border-color:#1DB954}
   .ec-foot select.cc{flex:0 0 112px}
   .ec-foot textarea{resize:none;height:70px}
-  .ec-send{background:var(--gold);color:#1d1d1d;border:none;padding:0 16px;font:inherit;font-weight:500;letter-spacing:1px;font-size:13px;text-transform:uppercase;cursor:pointer;border-radius:4px}
+  .ec-send{background:#1DB954;color:#121212;border:none;padding:0 16px;font:inherit;font-weight:500;letter-spacing:1px;font-size:13px;text-transform:uppercase;cursor:pointer;border-radius:4px}
   .ec-send:hover{filter:brightness(1.1)}
   .ec-send:disabled{opacity:.5;cursor:default}
   .ec-chips{display:flex;flex-wrap:wrap;gap:8px}
-  .ec-chip{background:transparent;border:1px solid var(--gold);color:var(--text);padding:8px 14px;border-radius:20px;font:inherit;font-size:13.5px;cursor:pointer}
-  .ec-chip:hover{background:var(--gold);color:#1d1d1d}
-  .ec-skip{background:none;border:none;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;margin-top:8px;padding:0}
-  .ec-err{color:#ffb4a8;font-size:12.5px;margin:0 0 8px}
-  .ec-note{text-align:center;color:var(--muted);font-size:11.5px;margin-top:8px}
+  .ec-chip{background:transparent;border:1px solid #1DB954;color:#121212;padding:8px 14px;border-radius:20px;font:inherit;font-size:13.5px;cursor:pointer}
+  .ec-chip:hover{background:#1DB954;color:#121212}
+  .ec-skip{background:none;border:none;color:#BCD3C4;font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;margin-top:8px;padding:0}
+  .ec-err{color:#D1FADF;font-size:12.5px;margin:0 0 8px}
+  .ec-note{text-align:center;color:#BCD3C4;font-size:11.5px;margin-top:8px}
 </style>
+<link rel="stylesheet" href="css/neu.css"><script src="js/neu.js" defer></script>
 </head>
 <body>
 
 <!-- Demo page content: delete this and paste only the widget (from the launcher button down) into your site -->
-<div style="padding:60px 24px;text-align:center;color:#2d5a45">
+<div style="padding:60px 24px;text-align:center;color:#0D2818">
   <h1 style="font-weight:400">Your travel website</h1>
   <p>Click the chat button at the bottom-right ↘</p>
 </div>
