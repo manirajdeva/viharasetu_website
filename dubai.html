@@ -846,11 +846,13 @@ new IntersectionObserver(es => $("#dock").classList.toggle("away", es[0].isInter
   const frames = new Array(N), ok = new Array(N).fill(false);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W = 0, H = 0, want = 0, shown = 0, raf = 0;
+  /* phones and data-saver: every second frame at the same sharpness, half the download */
+  const STEP = matchMedia("(max-width: 760px)").matches || (navigator.connection && navigator.connection.saveData) ? 2 : 1;
   const load = i => { const im = new Image(); im.decoding = "async"; im.onload = () => { ok[i] = true; kick(); }; im.src = DIR + "f" + String(i + 1).padStart(3, "0") + ".webp"; frames[i] = im; };
   /* first frame, then every 6th for a quick rough pass, then the rest */
   /* first frame at once, then a rough pass, then the rest a few at a time so the first picture shows quickly on slow phones */
   load(0);
-  const queue = []; for (let i = 6; i < N; i += 6) queue.push(i); for (let i = 1; i < N; i++) if (i % 6) queue.push(i);
+  const queue = []; for (let i = 6; i < N; i += 6) queue.push(i); for (let i = 1; i < N; i++) if (i % 6 && i % STEP === 0) queue.push(i);
   let active = 0;
   const pump = () => { while (active < 4 && queue.length) { const i = queue.shift(); active++; const im = frames[i] = new Image(); im.decoding = "async"; im.onload = im.onerror = () => { if (im.naturalWidth) { ok[i] = true; kick(); } active--; pump(); }; im.src = DIR + "f" + String(i + 1).padStart(3, "0") + ".webp"; } };
   frames[0].addEventListener("load", pump); if (frames[0].complete) pump();
@@ -858,7 +860,7 @@ new IntersectionObserver(es => $("#dock").classList.toggle("away", es[0].isInter
   const cover = (im, a) => { const k = Math.max(W/im.naturalWidth, H/im.naturalHeight), w = im.naturalWidth*k, h = im.naturalHeight*k; g.globalAlpha = a; g.drawImage(im, (W - w)*.62, (H - h)/2, w, h); };
   function draw(){
     if (!W) return;
-    const f = shown*(N - 1), a = Math.floor(f), b = Math.min(N - 1, a + 1), t = f - a;
+    const f = shown*(N - 1)/STEP, a = Math.floor(f)*STEP, b = Math.min(N - 1, a + STEP), t = f - Math.floor(f);
     const ia = nearest(a), ib = nearest(b); if (ia < 0) return;
     g.globalAlpha = 1; cover(frames[ia], 1);
     if (ib >= 0 && ib !== ia && t > .02) cover(frames[ib], t);
