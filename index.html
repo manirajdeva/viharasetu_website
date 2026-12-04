@@ -1450,6 +1450,53 @@
 </style>
 
 <link rel="stylesheet" href="css/neu.css"><script src="js/neu.js" defer></script>
+<style>
+/* ── Home hero fits one screen on every desktop and laptop window ──
+   type and spacing follow the window height as well as its width */
+@media (min-width: 901px) {
+  section.hero { height: 100vh; height: 100svh; min-height: 540px; padding-top: var(--nav-h, 109px) !important; grid-template-rows: minmax(0, 1fr); }
+  .hero-left { min-height: 0; justify-content: center; padding: 1.2vh 3vw 1.2vh 5vw; }
+  .hero-right { height: auto; min-height: 0; }
+  .hero-badge { top: clamp(.8rem, 3vh, 2rem); }
+  .hero-clock { margin-bottom: clamp(.4rem, 2.2vh, 1.6rem); }
+  .hero-eyebrow { margin-bottom: clamp(.4rem, 2vh, 1.5rem); }
+  .hero-title { font-size: min(4.4vw, 9vh, 5.6rem); margin-bottom: clamp(.5rem, 2.2vh, 1.5rem); }
+  .hero-desc { max-width: 52ch; font-size: clamp(.82rem, 1.9vh, 1.05rem); line-height: 1.7; margin-bottom: clamp(.8rem, 3.2vh, 2.5rem); }
+  .hero-actions .btn-primary, .hero-actions .btn-ghost { padding-top: clamp(.65rem, 1.7vh, .95rem); padding-bottom: clamp(.65rem, 1.7vh, .95rem); }
+  .hero-stats { margin-top: clamp(.8rem, 3.8vh, 3.5rem); padding-top: clamp(.6rem, 2.6vh, 2.5rem); }
+  .hero-stat-num { font-size: clamp(1.5rem, 4vh, 2.4rem); }
+}
+/* small laptop windows: keep the header menu on one line */
+@media (min-width: 901px) and (max-width: 1279px) {
+  nav { padding-left: 1.6rem; padding-right: 1.6rem; }
+  nav .nav-brand { gap: .5rem; flex: none; }
+  nav .nav-logo-mark { height: 46px; }
+  nav .nav-right { gap: .9rem; }
+  nav .nav-links { gap: 1rem; }
+  nav .nav-links a { font-size: .66rem; letter-spacing: .08em; gap: .3rem; white-space: nowrap; }
+  nav .nav-cta { font-size: .64rem; letter-spacing: .08em; padding: .6rem .9rem; white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-width: 1099px) {
+  nav .nav-links a svg { display: none; }
+}
+</style>
+<script>
+/* the hero starts exactly under the header, even when the header grows after loading */
+(function () {
+  function start() {
+    var nav = document.querySelector('nav');
+    if (!nav) return;
+    function set() {
+      document.documentElement.style.setProperty('--nav-h', Math.round(nav.getBoundingClientRect().height) + 'px');
+    }
+    set();
+    if (window.ResizeObserver) new ResizeObserver(set).observe(nav, { box: 'border-box' });
+    window.addEventListener('load', set);
+    window.addEventListener('resize', set);
+  }
+  document.addEventListener('DOMContentLoaded', start);
+})();
+</script>
 </head>
 <body>
 <!-- NAV -->
