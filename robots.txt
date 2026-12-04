@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://viharasetu.co.in/sitemap.xml
