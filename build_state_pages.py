@@ -3,8 +3,13 @@
 
 Source of truth: the destination cards in destinations/All_packages/Explore_Destination.html.
 Re-run after adding or removing a card:   python build_state_pages.py
+
+An existing state page keeps its own colours and styles; only its content is rebuilt.
+To take the styles from the Explore page again:   python build_state_pages.py --fresh
 """
-import html, os, re
+import html, os, re, sys
+
+import seo_tools
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "destinations", "All_packages")
 src = open(os.path.join(BASE, "Explore_Destination.html"), encoding="utf-8").read().replace("\r\n", "\n")
@@ -80,6 +85,43 @@ PAGE_JS = """
 """
 
 
+def finish(page, out, folder, title, desc, cards):
+    """Add the share tags and button styles, and keep the look of the page already on disk."""
+    old = open(out, encoding="utf-8").read() if os.path.exists(out) else ""
+    image = "https://viharasetu.co.in/images/share/home.jpg"
+    names = sorted(re.search(r'href="([^"]+\.html)"', c).group(1).split("/")[-1] for c in cards)
+    for name in names:
+        path = os.path.join(BASE, folder, name)
+        if os.path.exists(path):
+            found = re.search(r'property="og:image" content="([^"]+)"', open(path, encoding="utf-8").read())
+            if found:
+                image = found.group(1)
+                break
+    kept = re.search(r'property="og:image" content="([^"]+)"', old)
+    image = kept.group(1) if kept else image
+    tags = [("og:type", "website"), ("og:site_name", "Viharasetu"), ("og:title", title), ("og:description", desc),
+            ("og:url", f"https://viharasetu.co.in/destinations/All_packages/{folder}/"), ("og:image", image)]
+    share = "".join(f'\n<meta property="{k}" content="{html.escape(v)}">' for k, v in tags)
+    page = page.replace("</title>", "</title>" + share + '\n<meta name="twitter:card" content="summary_large_image">', 1)
+    if old and "--fresh" not in sys.argv:
+        theme = re.search(r'<meta name="theme-color"[^>]*>', old)
+        if theme:
+            page = re.sub(r'<meta name="theme-color"[^>]*>', lambda m: theme.group(0), page, count=1)
+        head_end = old.index("</head>")
+        blocks = re.findall(r"<style[^>]*>.*?</style>", old[:head_end], re.S)
+        if blocks:
+            first = re.search(r"<style>.*?</style>", page, re.S)
+            page = page[:first.start()] + chr(10).join(blocks) + page[first.end():]
+        for font in re.findall(r"<link [^>]*fonts[.]googleapis[.]com/css2[^>]*>", old[:head_end]):
+            if font not in page:
+                page = page.replace("</head>", font + chr(10) + "</head>", 1)
+        contrast = re.search(r'<style id="palette-contrast">.*?</style>\n', old, re.S)
+        if contrast:
+            page = page.replace("</body>", contrast.group(0) + "</body>")
+    return page.replace("</head>", '<link rel="stylesheet" href="../../../css/neu.css">'
+                        '<script src="../../../js/neu.js" defer></script>\n</head>', 1)
+
+
 def build(state):
     info = states[state]
     folder, cards = info["folder"], info["cards"]
@@ -94,7 +136,7 @@ def build(state):
         pills = pills.replace(f"__{html.escape(st)}__", smap.get(st, "pin"))
     body_cards = up("\n".join("      " + c.replace('href="%s/' % folder, 'href="') for c in cards))
     title = f"{state} Packages — Vihara Setu"
-    desc = f"All {n} Vihara Setu travel packages and itineraries for {state}."
+    desc = seo_tools.state_description(state, [html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h3[^>]*>(.*?)</h3>", c, re.S).group(1))).strip() for c in cards])
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -161,6 +203,7 @@ def build(state):
 </html>
 """
     out = os.path.join(BASE, folder, "index.html")
+    page = finish(page, out, folder, title, desc, cards)
     open(out, "w", encoding="utf-8", newline="\n").write(page)
     return out, n
 
@@ -172,3 +215,4 @@ if __name__ == "__main__":
         total += n
         print(f"{st:20s} {n:3d} packages -> {os.path.relpath(out, BASE)}")
     print(f"{len(order)} state pages, {total} packages")
+    seo_tools.state_pages()
