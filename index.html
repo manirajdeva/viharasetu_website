@@ -1069,13 +1069,18 @@
 
   .footer-msme { display: block; width: 210px; max-width: 100%; height: auto; margin-top: 1.4rem; padding: 10px 12px; background: #fff; border-radius: 12px; }
   .footer-logo-small {
-    width: 76px;
-    height: 76px;
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
     object-fit: contain;
-    border-radius: 18px;
+    border-radius: 24px;
     padding: 0.55rem;
     background: linear-gradient(135deg, #D1FADF, #FFFFFF);
     box-shadow: 0 12px 30px rgba(24,163,73,.2);
+  }
+  @media (max-width: 600px) {
+    .footer-brand-block { flex-wrap: wrap; }
+    .footer-logo-small { width: 130px; height: 130px; }
   }
 
   .footer-col-title {
