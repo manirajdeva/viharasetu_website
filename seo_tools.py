@@ -148,6 +148,10 @@ def main_pages():
                                               ("Dubai", BASE + "dubai.html")), faq(t)]),
         ("destinations/All_packages/Explore_Destination.html",
          lambda t: [breadcrumbs(("Home", BASE), ("All Destinations", EXPLORE))]),
+        ("about.html", lambda t: [breadcrumbs(("Home", BASE), ("About", BASE + "about.html"))]),
+        ("feedback.html", lambda t: [breadcrumbs(("Home", BASE), ("Traveller feedback", BASE + "feedback.html"))]),
+        ("destinations/web-checkin.html", lambda t: [breadcrumbs(("Home", BASE), ("Web check-in", BASE + "destinations/web-checkin.html"))]),
+        ("destinations/All_packages/kartika-masam.html", lambda t: [breadcrumbs(("Home", BASE), ("Kartika Masam yatras", BASE + "destinations/All_packages/kartika-masam.html"))]),
     ]:
         page = ROOT / rel
         text = read(page)

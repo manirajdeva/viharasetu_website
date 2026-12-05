@@ -34,8 +34,11 @@ _mb = src.index('<div class="mobile-contact-bar"')
 mobile_bar = src[_mb:src.index("<script", _mb)]
 nav_js = re.search(r"  <script>\n  \(function\(\) \{\n    const navToggle.*?</script>", src, re.S).group(0)
 icon_js = src[src.rindex("<script>\n/* add thin-line icons"):src.index("</body>")]
+# external js tags are added once through tail_scripts, so drop any that sit inside this slice
+icon_js = re.sub(r'<script src="\.\./\.\./js/[^"]+" defer></script>\s*', "", icon_js)
 tracking = src[src.index("<!-- Google tag"):src.index("</script>", src.index("gtag('config'")) + len("</script>")]
-tail_scripts = "\n".join(re.findall(r'<script src="\.\./\.\./js/[^"]+" defer></script>', src))
+tail_scripts = "\n".join(t for t in re.findall(r'<script src="\.\./\.\./js/[^"]+" defer></script>', src)
+                         if "js/neu.js" not in t)  # finish() adds neu.js with its stylesheet
 STATE_ICON = re.search(r"var STATE = (\{.*?\});", icon_js).group(1)
 
 
