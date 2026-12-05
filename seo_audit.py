@@ -16,7 +16,7 @@ EMAIL = "info@viharasetu.co.in"
 def pages():
     out = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "*.html"],
                                   cwd=ROOT, text=True)
-    return [f for f in out.split("\n") if f and not f.startswith(("admin", "viharasetu-admin", "images/"))
+    return [f for f in out.split("\n") if f and not f.startswith(("admin", "viharasetu-admin", "images/", "marketing/", ".claude/"))
             and (ROOT / f).is_file()]
 
 
