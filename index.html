@@ -24,6 +24,8 @@
 <meta property="og:url" content="https://viharasetu.co.in/">
 <meta property="og:image" content="https://viharasetu.co.in/images/share/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1188,6 +1190,9 @@
   .hero-left > *:nth-child(3) { animation-delay: 0.35s; }
   .hero-left > *:nth-child(4) { animation-delay: 0.5s; }
   .hero-left > *:nth-child(5) { animation-delay: 0.65s; }
+  /* the main paragraph slides in without fading, so it can be read as soon as the page paints */
+  @keyframes riseIn { from { transform: translateY(24px); } to { transform: translateY(0); } }
+  .hero-left > .hero-desc { animation-name: riseIn; }
 
   /* ── SCROLL REVEAL ── */
   /* destinations: cards glide up as you scroll down, photos zoom out and drift with the scroll */
@@ -1513,29 +1518,29 @@
 <nav>
   <div class="nav-rail-track" aria-hidden="true">
     <div class="nav-train">
-      <img class="monu-car" src="images/Travel_pngs/small/1.png" alt="Red Fort, Delhi" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/2.png" alt="Red Fort, Delhi" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/3.png" alt="Jagannath Temple, Puri" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/4.png" alt="Taj Mahal & India Gate" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/5.png" alt="Jagannath Temple, Puri" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/6.png" alt="South Indian temple gopuram" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/7.png" alt="Konark Sun Temple wheel" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/8.png" alt="Gurudwara" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/9.png" alt="Golden Temple, Amritsar" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/10.png" alt="Ornate temple gateway" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/11.png" alt="Camel safari, Rajasthan" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/12.png" alt="Hawa Mahal, Jaipur" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/13.png" alt="Indian fort" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/14.png" alt="Himalayan peaks" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/15.png" alt="Qutub Minar, Delhi" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/16.png" alt="Temple tower" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/17.png" alt="Thai-style temple" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/18.png" alt="Buddhist pagoda" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/19.png" alt="Khmer temple tower" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/20.png" alt="Charminar, Hyderabad" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/21.png" alt="Bali split gate" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/22.png" alt="Prambanan temple" loading="lazy">
-      <img class="monu-car" src="images/Travel_pngs/small/23.png" alt="Chichen Itza, Mexico" loading="lazy">
+      <img class="monu-car" src="images/home/monu-1.webp" alt="Red Fort, Delhi" loading="lazy">
+      <img class="monu-car" src="images/home/monu-2.webp" alt="Red Fort, Delhi" loading="lazy">
+      <img class="monu-car" src="images/home/monu-3.webp" alt="Jagannath Temple, Puri" loading="lazy">
+      <img class="monu-car" src="images/home/monu-4.webp" alt="Taj Mahal & India Gate" loading="lazy">
+      <img class="monu-car" src="images/home/monu-5.webp" alt="Jagannath Temple, Puri" loading="lazy">
+      <img class="monu-car" src="images/home/monu-6.webp" alt="South Indian temple gopuram" loading="lazy">
+      <img class="monu-car" src="images/home/monu-7.webp" alt="Konark Sun Temple wheel" loading="lazy">
+      <img class="monu-car" src="images/home/monu-8.webp" alt="Gurudwara" loading="lazy">
+      <img class="monu-car" src="images/home/monu-9.webp" alt="Golden Temple, Amritsar" loading="lazy">
+      <img class="monu-car" src="images/home/monu-10.webp" alt="Ornate temple gateway" loading="lazy">
+      <img class="monu-car" src="images/home/monu-11.webp" alt="Camel safari, Rajasthan" loading="lazy">
+      <img class="monu-car" src="images/home/monu-12.webp" alt="Hawa Mahal, Jaipur" loading="lazy">
+      <img class="monu-car" src="images/home/monu-13.webp" alt="Indian fort" loading="lazy">
+      <img class="monu-car" src="images/home/monu-14.webp" alt="Himalayan peaks" loading="lazy">
+      <img class="monu-car" src="images/home/monu-15.webp" alt="Qutub Minar, Delhi" loading="lazy">
+      <img class="monu-car" src="images/home/monu-16.webp" alt="Temple tower" loading="lazy">
+      <img class="monu-car" src="images/home/monu-17.webp" alt="Thai-style temple" loading="lazy">
+      <img class="monu-car" src="images/home/monu-18.webp" alt="Buddhist pagoda" loading="lazy">
+      <img class="monu-car" src="images/home/monu-19.webp" alt="Khmer temple tower" loading="lazy">
+      <img class="monu-car" src="images/home/monu-20.webp" alt="Charminar, Hyderabad" loading="lazy">
+      <img class="monu-car" src="images/home/monu-21.webp" alt="Bali split gate" loading="lazy">
+      <img class="monu-car" src="images/home/monu-22.webp" alt="Prambanan temple" loading="lazy">
+      <img class="monu-car" src="images/home/monu-23.webp" alt="Chichen Itza, Mexico" loading="lazy">
       <svg class="train-svg" viewBox="0 0 260 40" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="trainBody" x1="0" y1="0" x2="0" y2="1">
@@ -1574,11 +1579,11 @@
     </div>
   </div>
   <a class="nav-brand" href="#">
-    <img class="nav-logo-mark" src="images/logo_mark.png" alt="Viharasetu logo" width="360" height="320" />
+    <img class="nav-logo-mark" src="images/home/logo_mark.webp" alt="Viharasetu logo" width="360" height="320" />
     <span class="nav-wordmark" role="img" aria-label="Viharasetu">
-      <img src="images/logo_text/wordmark-en.png" alt="" width="720" height="193" />
-      <img src="images/logo_text/wordmark-te.png" alt="" width="720" height="208" loading="lazy" />
-      <img src="images/logo_text/wordmark-hi.png" alt="" width="720" height="214" loading="lazy" />
+      <img src="images/home/wordmark-en.webp" alt="" width="720" height="193" />
+      <img src="images/home/wordmark-te.webp" alt="" width="720" height="208" loading="lazy" />
+      <img src="images/home/wordmark-hi.webp" alt="" width="720" height="214" loading="lazy" />
     </span>
   </a>
   <div class="nav-right">
@@ -1629,7 +1634,7 @@
   </div>
   <div class="hero-right">
     <div class="hero-img-wrap">
-      <img id="hero-slide-img" src="images/mainimages/varanasi_main_image.jpg" alt="Varanasi ghats at dawn" fetchpriority="high" decoding="async" />
+      <img id="hero-slide-img" src="images/home/slide-varanasi_main_image.webp" alt="Varanasi ghats at dawn" fetchpriority="high" decoding="async" />
       <div class="hero-img-overlay"></div>
       <div class="hero-badge">
         <span class="hero-badge-text" id="hero-badge-text">"    Where the Ganges speaks in light"</span>
@@ -1678,14 +1683,14 @@
       <h2 class="section-title">Destinations That<br><em>Stir the Soul</em></h2>
     </div>
     <span class="va-wrap">
-      <span class="va-hiker" aria-hidden="true"><img src="images/hiker.png" alt="" width="260" height="405" loading="lazy" /></span>
+      <span class="va-hiker" aria-hidden="true"><img src="images/home/hiker.webp" alt="" width="260" height="405" loading="lazy" /></span>
       <a href="destinations/All_packages/Explore_Destination.html" class="btn-ghost">View All →</a>
     </span>
   </div>
 
   <div class="dest-grid">
     <a class="dest-card" data-cursor-text="Explore" href="destinations/All_packages/UTTAR_PRADESH/varanasi.html">
-      <img src="images/Varanasi/v13.jpg" alt="Varanasi ghats" loading="lazy" />
+      <img src="images/home/v13.webp" alt="Varanasi ghats" loading="lazy" />
       <div class="dest-overlay"></div>
       <div class="dest-info">
         <p class="dest-region">Uttar Pradesh</p>
@@ -1694,7 +1699,7 @@
       </div>
     </a>
     <a class="dest-card" data-cursor-text="Explore" href="destinations/All_packages/UTTARAKHAND/rishikesh.html">
-      <img src="images/Rishikesh.jpg" alt="Rishikesh yoga" loading="lazy" />
+      <img src="images/home/Rishikesh.webp" alt="Rishikesh yoga" loading="lazy" />
       <div class="dest-overlay"></div>
       <div class="dest-info">
         <p class="dest-region">Uttarakhand</p>
@@ -1703,7 +1708,7 @@
       </div>
     </a>
     <a class="dest-card" data-cursor-text="Explore" href="destinations/All_packages/UTTARAKHAND/valley-of-flowers.html">
-      <img src="images/valley_of_flowers.jpg" alt="Valley of Flowers" loading="lazy" />
+      <img src="images/home/valley_of_flowers.webp" alt="Valley of Flowers" loading="lazy" />
       <div class="dest-overlay"></div>
       <div class="dest-info">
         <p class="dest-region">Uttarakhand</p>
@@ -1712,7 +1717,7 @@
       </div>
     </a>
     <a class="dest-card" data-cursor-text="Explore" href="destinations/All_packages/KARNATAKA/hampi.html">
-      <img src="images/hampi.jpg" alt="Hampi ruins" loading="lazy" />
+      <img src="images/home/hampi.webp" alt="Hampi ruins" loading="lazy" />
       <div class="dest-overlay"></div>
       <div class="dest-info">
         <p class="dest-region">Karnataka</p>
@@ -1721,7 +1726,7 @@
       </div>
     </a>
     <a class="dest-card" data-cursor-text="Explore" href="destinations/All_packages/LADAKH/leh-ladakh.html">
-      <img src="images/ladak.jpg" alt="Ladakh monastery" loading="lazy" />
+      <img src="images/home/ladak.webp" alt="Ladakh monastery" loading="lazy" />
       <div class="dest-overlay"></div>
       <div class="dest-info">
         <p class="dest-region">Ladakh</p>
@@ -1736,11 +1741,11 @@
 <section id="experiences" class="exp-section">
   <div class="exp-visual">
     <div class="exp-accent">
-      <img class="exp-sitter" src="images/traveller.png" alt="" width="380" height="386" loading="lazy" />
+      <img class="exp-sitter" src="images/home/traveller.webp" alt="" width="380" height="386" loading="lazy" />
       <span class="exp-say" aria-hidden="true">Namaste</span>
     </div>
-    <img class="exp-img-main" src="images/Tanjavure.jpg" alt="Temples" loading="lazy" />
-    <img class="exp-img-secondary" src="images/kashi_ghats.jpg" alt="kashi_ghats" loading="lazy" />
+    <img class="exp-img-main" src="images/home/Tanjavure.webp" alt="Temples" loading="lazy" />
+    <img class="exp-img-secondary" src="images/home/kashi_ghats.webp" alt="kashi_ghats" loading="lazy" />
   </div>
 
   <div class="exp-content">
@@ -1789,14 +1794,14 @@
       <h2 class="section-title">Signature <em>Journeys</em></h2>
     </div>
     <span class="va-wrap">
-      <span class="va-hiker va-trek" aria-hidden="true"><img src="images/trekker.png" alt="" width="208" height="440" loading="lazy" /></span>
+      <span class="va-hiker va-trek" aria-hidden="true"><img src="images/home/trekker.webp" alt="" width="208" height="440" loading="lazy" /></span>
       <a href="#" class="btn-ghost" style="border-color:rgba(255,255,255,0.2); color:#F5FDF8;">All Journeys →</a>
     </span>
   </div>
 
   <div class="tours-grid">
     <div class="tour-card" data-cursor-text="View" data-journey="varanasi">
-      <img class="tour-img" src="images/Varanasi/v8.jpg" alt="Varanasi journey" loading="lazy" />
+      <img class="tour-img" src="images/home/v8.webp" alt="Varanasi journey" loading="lazy" />
       <div class="tour-body">
         <div class="tour-meta">
           <span class="tour-meta-item">7 Nights</span>
@@ -1816,7 +1821,7 @@
 
     <!-- Ladakh journey hidden for now; uncomment to bring it back.
     <div class="tour-card" data-cursor-text="View" data-journey="ladakh">
-      <img class="tour-img" src="images/ladak/ladakh.jpg" alt="Ladakh journey" loading="lazy" />
+      <img class="tour-img" src="images/home/ladakh.webp" alt="Ladakh journey" loading="lazy" />
       <div class="tour-body">
         <div class="tour-meta">
           <span class="tour-meta-item">10 Nights</span>
@@ -1836,7 +1841,7 @@
     -->
 
     <div class="tour-card" data-cursor-text="View" data-journey="himachal">
-      <img class="tour-img" src="images/Himachal/Himachal.jpg" alt="Snow-capped peaks above Manali, Himachal Pradesh" loading="lazy" />
+      <img class="tour-img" src="images/home/Himachal.webp" alt="Snow-capped peaks above Manali, Himachal Pradesh" loading="lazy" />
       <div class="tour-body">
         <div class="tour-meta">
           <span class="tour-meta-item">8 Nights</span>
@@ -1855,7 +1860,7 @@
     </div>
 
     <div class="tour-card" data-cursor-text="View" data-journey="kerala">
-      <img class="tour-img" src="images/kerala/kerala.jpg" alt="Kerala retreat" loading="lazy" />
+      <img class="tour-img" src="images/home/kerala.webp" alt="Kerala retreat" loading="lazy" />
       <div class="tour-body">
         <div class="tour-meta">
           <span class="tour-meta-item">8 Nights</span>
@@ -2056,9 +2061,9 @@
         <div class="footer-brand-text">
           <span class="footer-brand">Vihara<span class="footer-brand-setu">setu</span></span>
           <p class="footer-brand-tagline">Bridging the sacred and the seeker. Journeys through India's spiritual heartlands, crafted with reverence and care since February 2026.</p>
-          <img class="footer-msme" src="images/MSME.jpg" width="734" height="356" alt="MSME: Micro, Small and Medium Enterprises, Ministry of MSME, Government of India" loading="lazy" />
+          <img class="footer-msme" src="images/home/MSME.webp" width="734" height="356" alt="MSME: Micro, Small and Medium Enterprises, Ministry of MSME, Government of India" loading="lazy" />
         </div>
-        <img class="footer-logo-small" src="images/new_Logo.jpg" alt="Viharasetu logo" loading="lazy" />
+        <img class="footer-logo-small" src="images/home/new_Logo.webp" alt="Viharasetu logo" loading="lazy" />
       </div>
     </div>
     <div>
@@ -2266,12 +2271,12 @@
       title: 'Photo Gallery',
       body: `<p>Moments from the road — a small preview of what awaits on each journey.</p>
         <div class="footer-popup-gallery">
-          <img src="images/varanasi.jpg" alt="Varanasi ghats" loading="lazy">
-          <img src="images/hampi.jpg" alt="Hampi ruins" loading="lazy">
-          <img src="images/ladak.jpg" alt="Ladakh monastery" loading="lazy">
-          <img src="images/valley_of_flowers.jpg" alt="Valley of Flowers" loading="lazy">
-          <img src="images/kashi_ghats.jpg" alt="Kashi ghats" loading="lazy">
-          <img src="images/waterfals.jpg" alt="Waterfalls" loading="lazy">
+          <img src="images/home/varanasi.webp" alt="Varanasi ghats" loading="lazy">
+          <img src="images/home/hampi.webp" alt="Hampi ruins" loading="lazy">
+          <img src="images/home/ladak.webp" alt="Ladakh monastery" loading="lazy">
+          <img src="images/home/valley_of_flowers.webp" alt="Valley of Flowers" loading="lazy">
+          <img src="images/home/kashi_ghats.webp" alt="Kashi ghats" loading="lazy">
+          <img src="images/home/waterfals.webp" alt="Waterfalls" loading="lazy">
         </div>`
     },
     journal: {
@@ -2490,7 +2495,7 @@
   function openPopup(key) {
     const data = popups[key];
     if (!data) return;
-    const logoHtml = data.logo ? '<img class="footer-popup-logo" src="images/new_Logo.jpg" alt="Viharasetu logo">' : '';
+    const logoHtml = data.logo ? '<img class="footer-popup-logo" src="images/home/new_Logo.webp" alt="Viharasetu logo">' : '';
     const headerHtml = data.noHeader ? '' : `<p class="footer-popup-tag">${data.tag}</p><h2>${data.title}</h2>`;
     content.innerHTML = `${logoHtml}${headerHtml}${data.body}`;
     backdrop.classList.add('visible');
@@ -2915,16 +2920,16 @@ function sendEnquiry(formData) {
 <script>
 (function() {
   const heroSlides = [
-    { src: "images/mainimages/varanasi_main_image.jpg", alt: "Varanasi ghats at dawn", quote: "Where the Ganges speaks in light", place: "Varanasi, Uttar Pradesh" },
-    { src: "images/mainimages/kashi_ghats.jpg", alt: "Varanasi ghats in the evening light", quote: "Every dawn, the ghats awaken in prayer", place: "Varanasi, Uttar Pradesh" },
-    { src: "images/mainimages/Rishikesh.jpg", alt: "Rishikesh on the banks of the Ganges", quote: "Where the mountains meet the sacred waters", place: "Rishikesh, Uttarakhand" },
-    { src: "images/mainimages/hampi.jpg", alt: "Hampi's ancient temple ruins", quote: "Whispers of a forgotten empire", place: "Hampi, Karnataka" },
-    { src: "images/mainimages/ladak.jpg", alt: "A monastery in Leh Ladakh", quote: "Silence high above the clouds", place: "Leh Ladakh" },
-    { src: "images/mainimages/tajmahal.jpg", alt: "The Taj Mahal at sunrise", quote: "A monument carved from eternal love", place: "Agra, Uttar Pradesh" },
-    { src: "images/mainimages/valley_of_flowers.jpg", alt: "Valley of Flowers in bloom", quote: "Where the Himalayas bloom in colour", place: "Valley of Flowers, Uttarakhand" },
-    { src: "images/mainimages/Tanjavure.jpg", alt: "Thanjavur temple architecture", quote: "Stone temples that have outlived empires", place: "Thanjavur, Tamil Nadu" },
-    { src: "images/mainimages/kerala.jpg", alt: "A houseboat gliding through the Kerala backwaters", quote: "Drift through the green silence of the backwaters", place: "Kerala Backwaters" },
-    { src: "images/mainimages/a-morning-in-chandratal.jpg", alt: "Clouds reflected in Chandratal lake at dawn", quote: "Where the sky rests on a mirror of still water", place: "Chandratal, Himachal Pradesh" }
+    { src: "images/home/slide-varanasi_main_image.webp", alt: "Varanasi ghats at dawn", quote: "Where the Ganges speaks in light", place: "Varanasi, Uttar Pradesh" },
+    { src: "images/home/slide-kashi_ghats.webp", alt: "Varanasi ghats in the evening light", quote: "Every dawn, the ghats awaken in prayer", place: "Varanasi, Uttar Pradesh" },
+    { src: "images/home/slide-Rishikesh.webp", alt: "Rishikesh on the banks of the Ganges", quote: "Where the mountains meet the sacred waters", place: "Rishikesh, Uttarakhand" },
+    { src: "images/home/slide-hampi.webp", alt: "Hampi's ancient temple ruins", quote: "Whispers of a forgotten empire", place: "Hampi, Karnataka" },
+    { src: "images/home/slide-ladak.webp", alt: "A monastery in Leh Ladakh", quote: "Silence high above the clouds", place: "Leh Ladakh" },
+    { src: "images/home/slide-tajmahal.webp", alt: "The Taj Mahal at sunrise", quote: "A monument carved from eternal love", place: "Agra, Uttar Pradesh" },
+    { src: "images/home/slide-valley_of_flowers.webp", alt: "Valley of Flowers in bloom", quote: "Where the Himalayas bloom in colour", place: "Valley of Flowers, Uttarakhand" },
+    { src: "images/home/slide-Tanjavure.webp", alt: "Thanjavur temple architecture", quote: "Stone temples that have outlived empires", place: "Thanjavur, Tamil Nadu" },
+    { src: "images/home/slide-kerala.webp", alt: "A houseboat gliding through the Kerala backwaters", quote: "Drift through the green silence of the backwaters", place: "Kerala Backwaters" },
+    { src: "images/home/slide-a-morning-in-chandratal.webp", alt: "Clouds reflected in Chandratal lake at dawn", quote: "Where the sky rests on a mirror of still water", place: "Chandratal, Himachal Pradesh" }
   ];
 
   const heroImg = document.getElementById("hero-slide-img");
