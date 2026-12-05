@@ -138,7 +138,7 @@ def build(state):
     for st in order:
         pills = pills.replace(f"__{html.escape(st)}__", smap.get(st, "pin"))
     body_cards = up("\n".join("      " + c.replace('href="%s/' % folder, 'href="') for c in cards))
-    title = f"{state} Packages — Vihara Setu"
+    title = f"{state} Packages — Viharasetu"
     desc = seo_tools.state_description(state, [html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h3[^>]*>(.*?)</h3>", c, re.S).group(1))).strip() for c in cards])
     page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -195,7 +195,7 @@ def build(state):
     </div>
   </main>
 
-  <footer><div class="container">© Vihara Setu · <a href="../Explore_Destination.html">All Destinations</a> · <a href="../../../index.html">Back to Home</a></div></footer>
+  <footer><div class="container">© Viharasetu · <a href="../Explore_Destination.html">All Destinations</a> · <a href="../../../index.html">Back to Home</a></div></footer>
 
 {up(nav_js)}
 
