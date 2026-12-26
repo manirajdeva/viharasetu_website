@@ -1,5 +1,5 @@
 /* Gooey pop-out menu (after css/hanging.css) for the floating chat and channel buttons.
-   Load after js/enquiry-chat.js, which creates those buttons. */
+   js/enquiry-chat.js creates those buttons and then loads this file. */
 (function () {
   var chatBtn = document.getElementById('ec-launcher'), chat = document.getElementById('ec-chat');
   var joins = [].slice.call(document.querySelectorAll('.ec-join'));

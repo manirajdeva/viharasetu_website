@@ -5,6 +5,7 @@
  */
 (function () {
   if (document.getElementById("ec-launcher")) return;
+  var self = document.currentScript; // needed again at the end, to find goo-menu.js beside this file
   var API = "https://viharasetu-api.onrender.com/exec";   // keep in sync with sendEnquiry() in index.html
   // Anti-spam fields (signed form token etc.) come from js/enquiry-guard.js, loaded next to this file.
   if (!window.VSGuard && document.currentScript && document.currentScript.src) {
@@ -413,4 +414,11 @@
       m.setAttribute("content", c.classList.contains("open") ? orig.replace(/,?\s*(maximum|user)-[a-z-]+=[^,]*/g, "") + ", maximum-scale=1, user-scalable=no" : orig);
     }).observe(c, { attributes: true, attributeFilter: ["class"] });
   })();
+
+  // the pop-out menu that gathers the floating buttons, on every page that has them
+  if (self) {
+    var goo = document.createElement("script");
+    goo.src = new URL("goo-menu.js", self.src).href;
+    document.body.appendChild(goo);
+  }
 })();
